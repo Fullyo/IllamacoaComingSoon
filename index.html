@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilamacoa – An Eco-Boutique Hotel in Yelapa</title>
+
+    <!-- SEO & Social Sharing Meta Tags -->
+    <meta name="description" content="An eco-boutique hotel on Yelapa’s sacred shores, inviting you to heal, regenerate, and reconnect with nature and self. Launching Fall 2025.">
+    <meta name="keywords" content="Ilamacoa, Yelapa, eco-boutique hotel, wellness retreat, Mexico, luxury travel, sustainable hotel">
+    
+    <!-- Open Graph (for Facebook, LinkedIn, etc.) -->
+    <meta property="og:title" content="Ilamacoa – Where the waters meet, you return.">
+    <meta property="og:description" content="An eco-boutique hotel on Yelapa’s sacred shores. Join our Founders' Circle for exclusive early access.">
+    <meta property="og:image" content="https://Ilamacoa.b-cdn.net/DJI_0773.jpg">
+    <meta property="og:url" content="http://ilamacoa.com">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ilamacoa – Where the waters meet, you return.">
+    <meta name="twitter:description" content="An eco-boutique hotel on Yelapa’s sacred shores. Join our Founders' Circle for exclusive early access.">
+    <meta name="twitter:image" content="https://Ilamacoa.b-cdn.net/DJI_0773.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://Ilamacoa.b-cdn.net/ilamacoafav.png">
+    <link rel="apple-touch-icon" href="https://Ilamacoa.b-cdn.net/ilamacoafav.png">
+
+    <!-- PERFORMANCE FIX: Preload Google Fonts to prevent render-blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap">
+    </noscript>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-white': '#FDFBF5',
+                        'soft-green': '#EAEFEC',
+                        'terracotta': '#BF7E5A',
+                        'deep-green': '#3A5A40',
+                        'header-blue': '#2C3E50',
+                        'body-gray': '#4A4A4A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse-slow 2.5s infinite',
+                    },
+                    keyframes: {
+                        'pulse-slow': {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(191, 126, 90, 0.7)' },
+                            '70%': { boxShadow: '0 0 0 10px rgba(191, 126, 90, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for complex pseudo-elements and modal transitions */
+        .hero-overlay::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.5));
+            z-index: 1;
+        }
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease-out, transform 1s ease-out; will-change: opacity, transform; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        .modal { transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out; }
+        .modal-content { transition: transform 0.3s ease-in-out; }
+        
+        /* Language switcher styles */
+        .lang-switcher .active { text-decoration: underline; font-weight: bold; }
+        
+        /* Hide Spanish by default */
+        [lang="es"] { display: none; }
+
+        /* IMPROVEMENT: Language transition effect */
+        .lang-text { transition: opacity 0.3s ease-in-out; }
+
+        /* Lazy-loaded background */
+        .lazy-bg {
+            background-image: none; /* No image initially */
+        }
+        /* Style to make footer graphic white */
+        .footer-graphic {
+            filter: brightness(0) invert(1);
+        }
+    </style>
+</head>
+<body class="bg-warm-white text-body-gray font-sans">
+
+    <!-- 1. Hero Section -->
+    <header class="relative h-screen min-h-[600px] flex items-center justify-center text-center text-white p-4 overflow-hidden">
+        <div class="absolute inset-0 z-0 hero-overlay">
+            <video autoplay loop muted playsinline poster="https://Ilamacoa.b-cdn.net/DJI_0773.jpg" class="w-full h-full object-cover">
+                <source src="https://res.cloudinary.com/dvdxbzv6a/video/upload/v1756766992/landing_page_3mp4_jwd0l7.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="lang-switcher absolute top-6 right-6 z-20 text-white text-sm">
+            <button class="lang-btn active p-1" data-lang="en">EN</button>
+            <span class="opacity-70">|</span>
+            <button class="lang-btn p-1" data-lang="es">ES</button>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <img src="https://res.cloudinary.com/dvdxbzv6a/image/upload/v1757283904/Ilamacoa_wt_pqj5uy.png" alt="Ilamacoa Logo" class="mx-auto h-24 md:h-32 mb-8" onerror="this.onerror=null;this.src='https://placehold.co/400x128/3A5A40/FDFBF5?text=Ilamacoa';">
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white [text-shadow:_0_2px_10px_rgb(0_0_0_/_50%)]">
+                <span class="lang-text" lang="en">Where the Waters meet, the Path Opens</span>
+                <span class="lang-text" lang="es">Donde las Aguas se encuentran, el Camino se Abre</span>
+            </h1>
+            <p class="mt-4 mb-8 text-lg md:text-xl text-white/90 [text-shadow:_0_1px_5px_rgb(0_0_0_/_50%)]">
+                <span class="lang-text" lang="en">An eco-boutique hotel on Yelapa’s sacred shores, inviting you to heal, regenerate, and reconnect with nature and self.</span>
+                <span class="lang-text" lang="es">Un hotel eco-boutique en las sagradas costas de Yelapa, que te invita a sanar, regenerar y reconectar con la naturaleza y contigo mismo.</span>
+            </p>
+            <!-- Mailchimp Form Integration -->
+            <form action="https://ilamacoa.us5.list-manage.com/subscribe/post?u=c96c84e1d8af36288dae79997&amp;id=ba3aaedd18&amp;f_id=00bb45edf0" method="post" id="mc-embedded-subscribe-form-1" name="mc-embedded-subscribe-form" class="validate flex flex-col sm:flex-row justify-center items-center gap-3 max-w-md mx-auto" target="_blank">
+                <input type="email" name="EMAIL" required class="required email w-full sm:w-auto flex-grow px-4 py-3 bg-black/20 backdrop-blur-sm border border-white/50 rounded-full placeholder-white/80 text-white focus:outline-none focus:ring-2 focus:ring-white shadow-lg" id="mce-EMAIL-1" data-lang-placeholder='{"en": "Enter your email", "es": "Ingresa tu correo"}'>
+                <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+                <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_c96c84e1d8af36288dae79997_ba3aaedd18" tabindex="-1" value=""></div>
+                <button type="submit" name="subscribe" id="mc-embedded-subscribe-1" class="w-full sm:w-auto px-8 py-3 bg-terracotta text-white font-bold rounded-full hover:bg-opacity-80 transition-colors animate-pulse-slow shadow-lg">
+                    <span class="lang-text" lang="en">Unlock Early Access</span>
+                    <span class="lang-text" lang="es">Acceso Anticipado</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. An Invitation to Return (4 Pillars) -->
+        <section class="py-20 bg-warm-white scroll-reveal">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h2 class="text-3xl sm:text-4xl text-header-blue font-serif mb-12">
+                    <span class="lang-text" lang="en">An Invitation to Return to what is sacred</span>
+                    <span class="lang-text" lang="es">Una Invitación a Regresar a lo sagrado</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <!-- Tile 1 -->
+                    <div id="open-modal-button" class="text-center group cursor-pointer">
+                        <div class="overflow-hidden rounded-lg mb-4 shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/ilamacohut.png" alt="Beachside Bungalow" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/EAEFEC/4A4A4A?text=Architectural+Stays';"></div>
+                        <h3 class="text-xl font-serif text-header-blue font-semibold mb-2">
+                            <span class="lang-text" lang="en">Modern Sanctuaries</span>
+                            <span class="lang-text" lang="es">Santuarios Modernos</span>
+                        </h3>
+                        <p class="text-gray-600 px-2">
+                            <span class="lang-text" lang="en">Eight oceanfront bungalows honoring the elements, crafted with natural materials and modern comforts.</span>
+                            <span class="lang-text" lang="es">Ocho bungalows frente al mar que honran los elementos, elaborados con materiales naturales y comodidades modernas.</span>
+                        </p>
+                    </div>
+                    <!-- Tile 2 -->
+                    <div class="text-center group">
+                        <div class="overflow-hidden rounded-lg mb-4 shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/Tarasana/Tarasana_240212_02.jpg" alt="Retreat Centre" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/EAEFEC/4A4A4A?text=Retreat+Centre';"></div>
+                        <h3 class="text-xl font-serif text-header-blue font-semibold mb-2">
+                            <span class="lang-text" lang="en">Retreat Center</span>
+                            <span class="lang-text" lang="es">Centro de Retiros</span>
+                        </h3>
+                        <p class="text-gray-600 px-2">
+                            <span class="lang-text" lang="en">A haven for transformation, connection, and intentional gathering in our sister sanctuary, Tarasana.</span>
+                            <span class="lang-text" lang="es">Un refugio para la transformación, la conexión y las reuniones intencionales en nuestro santuario hermano, Tarasana.</span>
+                        </p>
+                    </div>
+                    <!-- Tile 3 -->
+                    <div class="text-center group">
+                        <div class="overflow-hidden rounded-lg mb-4 shadow-md"><img loading="lazy" src="https://res.cloudinary.com/dvdxbzv6a/image/upload/v1757284212/iLamacoa-Tarasana-Cacao_ceremony-Mexican_culture-_ancestral_wisdom-_ritual-_ceremony_27_uj7ip7.jpg" alt="Sacred Ceremony" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/EAEFEC/4A4A4A?text=Sacred+Ceremonies';"></div>
+                        <h3 class="text-xl font-serif text-header-blue font-semibold mb-2">
+                            <span class="lang-text" lang="en">Ceremonies</span>
+                            <span class="lang-text" lang="es">Ceremonias</span>
+                        </h3>
+                        <p class="text-gray-600 px-2">
+                            <span class="lang-text" lang="en">Connect with ancient traditions and the spirit of the land through respectfully-led ceremonies.</span>
+                            <span class="lang-text" lang="es">Conecta con tradiciones ancestrales y el espíritu de la tierra a través de ceremonias guiadas con respeto.</span>
+                        </p>
+                    </div>
+                    <!-- Tile 4 -->
+                    <div class="text-center group">
+                        <div class="overflow-hidden rounded-lg mb-4 shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/DJI_0812.jpg" alt="Yelapa, Mexico" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x400/EAEFEC/4A4A4A?text=The+Land+of+Yelapa';"></div>
+                        <h3 class="text-xl font-serif text-header-blue font-semibold mb-2">
+                            <span class="lang-text" lang="en">The Land of Yelapa</span>
+                            <span class="lang-text" lang="es">La Tierra de Yelapa</span>
+                        </h3>
+                        <p class="text-gray-600 px-2">
+                            <span class="lang-text" lang="en">Explore a car-free village where the ocean sings, waterfalls invite, and the jungle breathes.</span>
+                            <span class="lang-text" lang="es">Explora un pueblo sin autos donde el océano canta, las cascadas invitan y la selva respira.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Story Block -->
+        <section class="relative py-20 min-h-[70vh] flex items-center justify-center text-center text-white p-4 scroll-reveal lazy-bg" data-bg="https://ilamacoa.b-cdn.net/DSC05187.jpg">
+             <div class="absolute inset-0 z-0">
+                <!-- Background image will be loaded here by JavaScript -->
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+            <div class="relative z-10 max-w-3xl mx-auto">
+                 <h2 class="text-4xl md:text-5xl font-serif font-bold text-white [text-shadow:_0_2px_10px_rgb(0_0_0_/_50%)]">
+                     <span class="lang-text" lang="en">A Return to What's Essential</span>
+                     <span class="lang-text" lang="es">Un Regreso a lo Esencial</span>
+                 </h2>
+                 <p class="mt-4 text-lg md:text-xl text-white/90 [text-shadow:_0_1px_5px_rgb(0_0_0_/_50%)]">
+                    <span class="lang-text" lang="en">Here, barefoot simplicity and thoughtful design allow you to slow down and experience the beauty of a place where life moves with the tides and the seasons. Ilamacoa welcomes you not just to rest but to return to what it feels like to be truly alive.</span>
+                    <span class="lang-text" lang="es">Aquí, la simplicidad descalza y el diseño cuidado te permiten bajar el ritmo y experimentar la belleza de un lugar donde la vida se mueve con las mareas y las estaciones. Ilamacoa te da la bienvenida no solo a descansar, sino a regresar a lo que se siente estar verdaderamente vivo.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Sneak Peek Gallery -->
+        <section class="py-20 bg-warm-white scroll-reveal">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h2 class="text-3xl sm:text-4xl font-serif text-header-blue mb-12">
+                    <span class="lang-text" lang="en">A glimpse of what awaits</span>
+                    <span class="lang-text" lang="es">Un vistazo a lo que te espera</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="overflow-hidden rounded-lg group shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/ilamacohut.png" alt="Your Future Bungalow" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x800/EAEFEC/4A4A4A?text=Future+Bungalow';"></div>
+                    <div class="sm:col-span-2 overflow-hidden rounded-lg group shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/DSC05710-2.jpg" alt="Evening Ceremonies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/EAEFEC/4A4A4A?text=Evening+Ceremonies';"></div>
+                    <div class="sm:col-span-2 overflow-hidden rounded-lg group shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/DJI_0770.jpg" alt="Yelapa's Magic" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/EAEFEC/4A4A4A?text=Yelapa%27s+Magic';"></div>
+                    <div class="overflow-hidden rounded-lg group shadow-md"><img loading="lazy" src="https://ilamacoa.b-cdn.net/Tarasana/Tarasana_241206_41.jpg" alt="Transformational Retreats" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/600x800/EAEFEC/4A4A4A?text=Retreats';"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. A Note from the Founder -->
+        <section class="py-20 bg-warm-white scroll-reveal">
+            <div class="max-w-4xl mx-auto px-4 flex flex-col md:flex-row items-center gap-10 md:gap-16">
+                <div class="w-full md:w-1/3 flex-shrink-0">
+                    <img loading="lazy" src="https://Ilamacoa.b-cdn.net/DSC06149.jpg" alt="Photo of the Founder, Tatiana" class="rounded-full aspect-square object-cover shadow-xl mx-auto w-48 h-48 md:w-64 md:h-64" onerror="this.onerror=null;this.src='https://placehold.co/256x256/EAEFEC/4A4A4A?text=Founder';">
+                </div>
+                <div class="w-full md:w-2/3 text-center md:text-left">
+                    <blockquote class="border-l-4 border-terracotta pl-6 italic text-xl md:text-2xl text-body-gray leading-relaxed">
+                        <span class="lang-text" lang="en">"I dreamt of a place that wasn’t an escape from life, but a return to it. A sanctuary built in harmony with the land, to honor its rhythms and share its profound wisdom. Ilamacoa is that dream, and I can't wait to share it with you."</span>
+                        <span class="lang-text" lang="es">"Soñé con un lugar que no fuera un escape de la vida, sino un regreso a ella. Un santuario construido en armonía con la tierra, para honrar sus ritmos y compartir su profunda sabiduría. Ilamacoa es ese sueño, y estoy ansiosa por compartirlo contigo."</span>
+                    </blockquote>
+                    <p class="mt-6 font-serif text-lg text-header-blue">
+                        <span class="lang-text" lang="en">- Tatiana, Founder</span>
+                        <span class="lang-text" lang="es">- Tatiana, Fundadora</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Final CTA -->
+        <section class="py-20 bg-warm-white text-center scroll-reveal">
+            <div class="relative z-10 max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl sm:text-4xl font-serif text-header-blue mb-4">
+                    <span class="lang-text" lang="en">Launching Fall 2025</span>
+                    <span class="lang-text" lang="es">Lanzamiento Otoño 2025</span>
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    <span class="lang-text" lang="en">Join our Founders' Circle for an exclusive first look and priority booking access.</span>
+                    <span class="lang-text" lang="es">Únete a nuestro Círculo de Fundadores para un primer vistazo exclusivo y acceso prioritario a las reservaciones.</span>
+                </p>
+                <!-- Mailchimp Form Integration -->
+                <form action="https://ilamacoa.us5.list-manage.com/subscribe/post?u=c96c84e1d8af36288dae79997&amp;id=ba3aaedd18&amp;f_id=00bb45edf0" method="post" id="mc-embedded-subscribe-form-2" name="mc-embedded-subscribe-form" class="validate flex flex-col sm:flex-row justify-center items-center gap-3 max-w-md mx-auto" target="_blank">
+                    <input type="email" name="EMAIL" required class="required email w-full sm:w-auto flex-grow px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-terracotta text-gray-700" id="mce-EMAIL-2" data-lang-placeholder='{"en": "Enter your email", "es": "Ingresa tu correo"}'>
+                     <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+                    <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_c96c84e1d8af36288dae79997_ba3aaedd18" tabindex="-1" value=""></div>
+                    <button type="submit" name="subscribe" id="mc-embedded-subscribe-2" class="w-full sm:w-auto px-8 py-3 bg-terracotta text-white font-bold rounded-full hover:bg-opacity-80 transition-colors animate-pulse-slow">
+                        <span class="lang-text" lang="en">Join the Founders' Circle</span>
+                        <span class="lang-text" lang="es">Unirse al Círculo</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative overflow-hidden bg-deep-green text-white pt-12 pb-12">
+        <div class="absolute bottom-0 left-0 w-2/5 max-w-sm h-full opacity-100 z-0 pointer-events-none">
+            <img src="https://res.cloudinary.com/dvdxbzv6a/image/upload/v1757284277/Asset_54_x3xczc.png" alt="Decorative graphic" class="w-full h-full object-contain object-left-bottom footer-graphic">
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 text-center">
+            <img src="https://res.cloudinary.com/dvdxbzv6a/image/upload/v1757283904/Ilamacoa_wt_pqj5uy.png" alt="Ilamacoa Logo" class="mx-auto h-16 mb-6" onerror="this.onerror=null;this.src='https://placehold.co/300x64/3A5A40/FDFBF5?text=Ilamacoa';">
+            <p class="mb-6">&copy; 2025 Ilamacoa. All rights reserved.</p>
+            <div class="flex justify-center items-center space-x-4">
+                <a href="https://www.instagram.com/ilamacoa/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors" aria-label="Ilamacoa on Instagram"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.645-.07-4.85s.012-3.585.07-4.85c.148-3.225 1.664-4.771 4.919-4.919C8.415 2.175 8.796 2.163 12 2.163zm0 1.441c-3.116 0-3.479.012-4.696.068-2.585.118-3.935 1.465-4.053 4.053-.056 1.217-.067 1.58-.067 4.696s.011 3.479.067 4.696c.118 2.587 1.468 3.935 4.053 4.053 1.217.056 1.58.067 4.696.067s3.479-.011 4.696-.067c2.585-.118 3.935-1.466 4.053-4.053.056-1.217.067-1.58.067-4.696s-.011-3.479-.067-4.696c-.118-2.585-1.468-3.935-4.053-4.053C15.479 3.616 15.116 3.604 12 3.604z" clip-rule="evenodd"/><path d="M12 6.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 8.468a3.333 3.333 0 110-6.666 3.333 3.333 0 010 6.666z"/><path d="M16.949 6.873a1.232 1.232 0 11-2.464 0 1.232 1.232 0 012.464 0z"/></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Modal -->
+    <div id="elements-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-70 opacity-0 invisible">
+        <div class="modal-content bg-warm-white rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col md:flex-row overflow-hidden transform scale-95">
+            <button id="close-modal-button" class="absolute top-3 right-3 text-gray-500 hover:text-black z-10" aria-label="Close modal"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <div class="w-full md:w-1/2 h-64 md:h-auto"><img src="https://ilamacoa.b-cdn.net/ilamacohut.png" alt="Oceanfront Bungalow" class="w-full h-full object-cover"></div>
+            <div class="w-full md:w-2/3 p-8 overflow-y-auto">
+                <h3 class="text-3xl font-serif text-header-blue mb-4">
+                    <span class="lang-text" lang="en">Meet the Elements</span>
+                    <span class="lang-text" lang="es">Conoce a los Elementos</span>
+                </h3>
+                <p class="text-body-gray mb-4">
+                    <span class="lang-text" lang="en">Each of our eight bungalows is a conversation with nature, designed to honor the elements that define Yelapa's magic.</span>
+                    <span class="lang-text" lang="es">Cada uno de nuestros ocho bungalows es una conversación con la naturaleza, diseñado para honrar los elementos que definen la magia de Yelapa.</span>
+                </p>
+                <p class="text-body-gray mb-4">
+                    <span class="lang-text" lang="en">This is the <strong class="text-terracotta">Earth Bungalow</strong>. Built with locally-sourced wood and stone, its foundation is rooted in the very cliffside it overlooks. Here, floor-to-ceiling windows don't just frame the view—they invite the jungle's embrace, blurring the line between inside and out.</span>
+                    <span class="lang-text" lang="es">Este es el <strong class="text-terracotta">Bungalow Tierra</strong>. Construido con madera y piedra de origen local, sus cimientos están arraigados en el mismo acantilado que domina. Aquí, los ventanales del suelo al techo no solo enmarcan la vista, sino que invitan al abrazo de la selva, difuminando la línea entre el interior y el exterior.</span>
+                </p>
+                <p class="text-body-gray">
+                    <span class="lang-text" lang="en">Live with the rhythm of the tides, wake to the ocean's breath, and sleep under a blanket of stars. This is more than a room; it's a reconnection.</span>
+                    <span class="lang-text" lang="es">Vive con el ritmo de las mareas, despierta con el aliento del océano y duerme bajo un manto de estrellas. Esto es más que una habitación; es una reconexión.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- LANGUAGE SWITCHER ---
+            const docElement = document.documentElement;
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const translatableElements = document.querySelectorAll('.lang-text');
+            const placeholderInputs = document.querySelectorAll('[data-lang-placeholder]');
+            
+            const setPlaceholders = (lang) => {
+                placeholderInputs.forEach(input => {
+                    const placeholders = JSON.parse(input.dataset.langPlaceholder);
+                    input.placeholder = placeholders[lang];
+                });
+            };
+
+            const switchLanguage = (lang) => {
+                // ACCESSIBILITY IMPROVEMENT: Set the document's lang attribute
+                docElement.lang = lang;
+
+                // Animate out the old text
+                translatableElements.forEach(el => el.style.opacity = '0');
+
+                setTimeout(() => {
+                    // Hide all text elements
+                    translatableElements.forEach(el => el.style.display = 'none');
+                    
+                    // Show only elements for the selected language
+                    document.querySelectorAll(`[lang="${lang}"]`).forEach(el => el.style.display = 'inline');
+
+                    // Animate in the new text
+                    translatableElements.forEach(el => el.style.opacity = '1');
+                }, 150); // Half of the transition duration for a smooth cross-fade effect
+
+                setPlaceholders(lang);
+
+                langButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+            };
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const selectedLang = e.target.dataset.lang;
+                    if (docElement.lang !== selectedLang) {
+                        switchLanguage(selectedLang);
+                    }
+                });
+            });
+            
+            // Initialize page with default language (English)
+            setPlaceholders('en');
+
+
+            // --- SCROLL & LAZY LOAD ANIMATIONS ---
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+            const lazyBgElements = document.querySelectorAll('.lazy-bg');
+
+            const elementObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Animate scroll-reveal elements
+                        entry.target.classList.add('visible');
+
+                        // Lazy load background images
+                        if (entry.target.classList.contains('lazy-bg')) {
+                            entry.target.style.backgroundImage = `url('${entry.target.dataset.bg}')`;
+                        }
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            scrollElements.forEach(el => elementObserver.observe(el));
+            lazyBgElements.forEach(el => elementObserver.observe(el));
+
+
+            // --- MODAL LOGIC ---
+            const modal = document.getElementById('elements-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            const openBtn = document.getElementById('open-modal-button');
+            const closeBtn = document.getElementById('close-modal-button');
+
+            const openModal = () => {
+                modal.classList.remove('invisible', 'opacity-0');
+                modalContent.classList.remove('scale-95');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeModal = () => {
+                modal.classList.add('opacity-0');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('invisible');
+                    document.body.style.overflow = '';
+                }, 300);
+            };
+
+            openBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !modal.classList.contains('invisible')) closeModal();
+            });
+        });
+    </script>
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "name": "Ilamacoa",
+      "description": "An eco-boutique hotel on Yelapa’s sacred shores, inviting you to heal, regenerate, and reconnect with nature and self.",
+      "image": "https://ilamacoa.b-cdn.net/DJI_202508130615_D.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Yelapa",
+        "addressRegion": "Jalisco",
+        "addressCountry": "MX"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2025-10-01"
+      },
+      "url": "http://ilamacoa.com" 
+    }
+    </script>
+    
+    <!-- FIX: Add jQuery library before Mailchimp scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    
+    <!-- Mailchimp Validation Scripts -->
+    <script type="text/javascript" src="//s3.amazonaws.com/downloads/mailchimp.com/js/mc-validate.js"></script>
+    <script type="text/javascript">
+    (function($) {
+        window.fnames = new Array(); 
+        window.ftypes = new Array();
+        fnames[0]='EMAIL';
+        ftypes[0]='email';
+        /* Additional fields can be added here if needed */
+    }(jQuery));
+    var $mcj = jQuery.noConflict(true);
+    </script>
+
+</body>
+</html>
+
